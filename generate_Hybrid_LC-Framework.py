@@ -135,7 +135,7 @@ gpucomps = [c for c in gpucomps if c[2:] in cname]
 with open(args.output_dir + '/include/consts.h', 'w') as f:
   f.write("static const int CS = 1024 * 16;  // chunk size (in bytes) [do not change]\n")
   f.write("static const int TPB = 512;  // threads per block [must be power of 2 and at least 128]\n")
-  f.write("#if defined(__AMDGCN_WAVEFRONT_SIZE) && (__AMDGCN_WAVEFRONT_SIZE == 64)\n")
+  f.write("#if defined(__GFX8__) || defined(__GFX9__) || (defined(__AMDGCN_WAVEFRONT_SIZE) && (__AMDGCN_WAVEFRONT_SIZE == 64))\n")
   f.write("#define WS 64\n")
   f.write("#else\n")
   f.write("#define WS 32\n")
@@ -391,3 +391,5 @@ with open(file, "r+") as f:
 # messages
 print("\nCompile with\nnvcc -O3 -arch=sm_70 -fmad=false -DUSE_CPU -DUSE_GPU -Xcompiler \"-O3 -march=native -fopenmp -mno-fma -ffp-contract=off\" -I. -std=c++17 -o lc lc.cu\n")
 print("Run the following command to see the usage message\n./lc")
+
+print("\nOr hipify with\n./hipify/hipify-framework.sh\n")

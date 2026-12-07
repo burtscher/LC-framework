@@ -64,6 +64,16 @@ static inline __device__ int __reduce_add_sync(const int mask, int val)
 
 
 #if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 700)
+  #if defined(__HIP_PLATFORM_NVIDIA__)
+    // override definitions from hip/hip_runtime.h
+    #undef __all
+    #undef __any
+    #undef __ballot
+    #undef __shfl
+    #undef __shfl_down
+    #undef __shfl_up
+    #undef __shfl_xor
+  #endif
   #define __all(arg) __all_sync(~0, arg)
   #define __any(arg) __any_sync(~0, arg)
   #define __ballot(arg) __ballot_sync(~0, arg)
@@ -74,8 +84,11 @@ static inline __device__ int __reduce_add_sync(const int mask, int val)
 #endif
 
 
-#if defined(__AMDGCN_WAVEFRONT_SIZE)
-  static inline __device__ void __syncwarp() {}
+#if defined(__HIP_PLATFORM_AMD__)
+  #include <limits>
+  #if (HIP_VERSION_MAJOR < 7) || defined(HIP_DISABLE_WARP_SYNC_BUILTINS) || !__has_include(<hip/amd_detail/amd_warp_sync_functions.h>)
+    static inline __device__ void __syncwarp() {}
+  #endif
   #define __trap() abort()
   #define atomicOr_block(...) atomicOr(__VA_ARGS__)
   #define atomicAdd_block(...) atomicAdd(__VA_ARGS__)

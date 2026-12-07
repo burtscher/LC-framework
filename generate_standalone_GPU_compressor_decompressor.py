@@ -372,3 +372,4 @@ print("Run encoder with:\n./compress input_file_name compressed_file_name [y]\n"
 print("Compile decoder with\nnvcc -O3 -arch=sm_70 -fmad=false -Xcompiler \"-O3 -march=native -fopenmp -mno-fma -ffp-contract=off\" -I. -std=c++17 -o decompress decompressor-standalone.cu\n")
 print("Run decoder with:\n./decompress compressed_file_name decompressed_file_name [y]\n")
 
+print("\nOr hipify with \n./hipify/hipify-standalone.sh")

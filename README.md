@@ -23,7 +23,7 @@ Figure 1: LC's process of chaining (a.k.a. pipelining) *n* data transformations 
 
 LC supports both exhaustive search for the best algorithm in the search space as well as a genetic-algorithm-based search for cases where the exhaustive search would take too long. In addition, the user can optionally supply a regular expression to reduce the size of the search space. LC is able to search for the best algorithm based solely on compression ratio or based on both compression ratio and throughput. In the latter case, it outputs the Pareto front, that is, a set of algorithms that represent different compression-ratio versus speed tradeoffs.
 
-LC can run on and generate algorithms for CPUs and GPUs. The algorithms are deterministic and fully compatible, meaning the user may compress a file on either the CPU or GPU and decompress the resulting file on either the CPU or GPU. The CPU code is written in C++ and parallelized using OpenMP. The GPU code is written in CUDA. A HIP version is also included. Once a suitable algorithm has been found, the user can employ LC's code generator to produce a standalone compressor and decompressor for that algorithm that does not require the framework.
+LC can run on and generate algorithms for CPUs and GPUs. The algorithms are deterministic and fully compatible, meaning the user may compress a file on either the CPU or GPU and decompress the resulting file on either the CPU or GPU. The CPU code is written in C++ and parallelized using OpenMP. The GPU code is written in CUDA. HIP is also supported via HIPIFY. Once a suitable algorithm has been found, the user can employ LC's code generator to produce a standalone compressor and decompressor for that algorithm that does not require the framework.
 
 LC includes an extensive library of components and preprocessors. Most of them support 1-, 2-, 4-, and 8-byte word sizes. Both libraries are user customizable and extensible, meaning users are able to add their own data transformations by following the API outlined in the tutorial. LC then includes the new transformations in its search for a good compression algorithm and can use them in the code generator.
 
@@ -63,6 +63,25 @@ For the GPU, use:
 You may have to adjust these commands and flags to your system and compiler. For instance, the *sm_70* should be changed to match your GPU's compute capability.
 
 The generate_Hybrid_LC-Framework.py script is only for testing and should not be used as it generates slow code.
+
+
+#### HIP Conversion
+
+LC can be converted to HIP via [HIPIFY](https://github.com/ROCm/HIPIFY) to support AMD (and NVIDIA) GPUs. To do so, `hipify-perl` must exist in the user's `$PATH`.
+
+First, generate the framework as usual:
+
+    ./generate_Device_LC-Framework.py
+
+Then, hipify the framework with the provided script:
+
+    ./hipify/hipify-framework.sh
+
+Run the printed command to compile with `hipcc` according to the target GPU vendor.
+
+To revert the code to the CUDA version, run:
+
+    ./hipify/dehipify.sh
 
 
 ### Usage Examples for Lossless Compression Algorithms
@@ -195,6 +214,23 @@ and decompress them with:
     ./decompress compressed_file_name decompressed_file_name [y]
 
 Both commands accept an optional "y" parameter at the end. If it is specified, the compressor and decompressor will measure and print the throughput.
+
+
+#### HIP Conversion
+
+Standalone (de)compressors can also be converted to HIP. First, generate the code as usual:
+
+    ./generate_standalone_GPU_compressor_decompressor.py "" "TUPL4_1 RRE_1 CLOG_1"
+
+Then, hipify with the provided script:
+
+    ./hipify/hipify-standalone.sh
+
+Run the printed commands to compile with `hipcc` according to the target GPU vendor.
+
+To revert the code to the CUDA version, run:
+
+    ./hipify/dehipify.sh
 
 
 ---

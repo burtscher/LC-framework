@@ -74,7 +74,8 @@ static inline bool h_RZE(int& csize, byte in [CS], byte out [CS])
     while (range >= 8) {  // 2048 256 32 / sizeof(T)
       byte prev = 0;
       for (int i = 0; i < range; i += 8) {
-        const long long lval = *((long long*)(&bitmap[base + i]));
+        long long lval;
+        memcpy(&lval, &bitmap[base + i], sizeof(lval));  // memcpy avoids strict-aliasing UB (bitmap is written as T)
         byte bmp = 0;
         for (int j = 0; j < 8; j++) {
           const byte val = (lval >> (j * 8)) & 0xff;
@@ -161,7 +162,9 @@ static inline void h_iRZE(int& csize, byte in [CS], byte out [CS])
         }
       } else {
         for (int i = 0; i < range; i += 64) {
-          rpos -= __builtin_popcountll(*((long long*)(&bitmap[base + range + i / 8])));
+          long long lval;
+          memcpy(&lval, &bitmap[base + range + i / 8], sizeof(lval));  // memcpy avoids strict-aliasing UB
+          rpos -= __builtin_popcountll(lval);
         }
       }
 

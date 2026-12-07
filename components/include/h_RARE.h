@@ -172,7 +172,8 @@ static inline bool h_RARE(int& csize, byte in [CS], byte out [CS])
   while (range >= 8) {  // 2048 256 32 / sizeof(T)
     byte prev = 0;
     for (int i = 0; i < range; i += 8) {
-      const long long lval = *((long long*)(&bitmap[base + i]));
+      long long lval;
+      memcpy(&lval, &bitmap[base + i], sizeof(lval));  // memcpy avoids strict-aliasing UB
       byte bmp = 0;
       for (int j = 0; j < 8; j++) {
         const byte val = (lval >> (j * 8)) & 0xff;
