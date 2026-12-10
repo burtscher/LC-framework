@@ -74,7 +74,7 @@ def remove_comments(filename):
 cfiles = next(os.walk('./components'))[2]
 cpucomps = []
 for f in cfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     cpucomps.append(f[:-2])
 cpucomps.sort()
 
@@ -82,7 +82,7 @@ cpucomps.sort()
 pfiles = next(os.walk('./preprocessors'))[2]
 cpupres = []
 for f in pfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     cpupres.append(f[:-2])
 cpupres.sort()
 

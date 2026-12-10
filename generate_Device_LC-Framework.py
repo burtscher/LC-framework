@@ -90,7 +90,7 @@ def update_gpu_components(filename, comps, component_type):
 gfiles = next(os.walk('./components'))[2]
 gpucomps = []
 for f in gfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     gpucomps.append(f[:-2])
 if args.verbose:
     print("gpucomps \n", ', '.join(gpucomps), file=stderr)
@@ -118,7 +118,7 @@ update_gpu_components(args.output_dir + '/components/include/GPUcomponents.h', g
 gfiles = next(os.walk('./preprocessors'))[2]
 gpupreprocess = []
 for f in gfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     gpupreprocess.append(f[:-2])
 if args.verbose:
     print("\ngpupreprocess \n",', '.join(gpupreprocess), file=stderr)

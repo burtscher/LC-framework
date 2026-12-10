@@ -97,7 +97,7 @@ def update_gpu_components(filename, comps):
 cfiles = next(os.walk('./components'))[2]
 cpucomps = []
 for f in cfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpucomps.append(f[:-2])
 if args.verbose:
     print("cpucomps \n", ', '.join(cpucomps), file=stderr)
@@ -119,7 +119,7 @@ update_cpu_components(args.output_dir + '/components/include/CPUcomponents.h', c
 cfiles = next(os.walk('./preprocessors'))[2]
 cpupreprocess = []
 for f in cfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpupreprocess.append(f[:-2])
 if args.verbose:
     print("\ncpupreprocess \n",', '.join(cpupreprocess), file=stderr)

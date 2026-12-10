@@ -51,7 +51,7 @@ import sys
 cfiles = next(os.walk('./components'))[2]
 cpucomps = []
 for f in cfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpucomps.append(f[:-2])
 cpucomps.sort()
 
@@ -59,7 +59,7 @@ cpucomps.sort()
 pfiles = next(os.walk('./preprocessors'))[2]
 cpupres = []
 for f in pfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpupres.append(f[:-2])
 cpupres.sort()
 

@@ -98,7 +98,7 @@ def update_gpu_components(filename, comps, component_type):
 cfiles = next(os.walk('./components'))[2]
 cpucomps = []
 for f in cfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpucomps.append(f[:-2])
 if args.verbose:
     print("cpucomps \n", ', '.join(cpucomps), file=stderr)
@@ -107,7 +107,7 @@ if args.verbose:
 gfiles = next(os.walk('./components'))[2]
 gpucomps = []
 for f in gfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     gpucomps.append(f[:-2])
 if args.verbose:
     print("\ngpucomps \n", ', '.join(gpucomps), file=stderr)
@@ -158,7 +158,7 @@ update_gpu_components(args.output_dir + '/components/include/components.h', gpuc
 gfiles = next(os.walk('./preprocessors'))[2]
 gpupreprocess = []
 for f in gfiles:
-  if f.startswith("d_"):
+  if f.startswith("d_") and f.endswith(".h"):
     gpupreprocess.append(f[:-2])
 if args.verbose:
     print("\ngpupreprocess \n",', '.join(gpupreprocess), file=stderr)
@@ -167,7 +167,7 @@ if args.verbose:
 cfiles = next(os.walk('./preprocessors'))[2]
 cpupreprocess = []
 for f in cfiles:
-  if f.startswith("h_"):
+  if f.startswith("h_") and f.endswith(".h"):
     cpupreprocess.append(f[:-2])
 if args.verbose:
     print("\ncpupreprocess \n",', '.join(cpupreprocess), file=stderr)
