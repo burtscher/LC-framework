@@ -132,6 +132,10 @@ for preprocessor, params in preprocessor_params.items():
 # generate lc framework
 shutil.copyfile('compressor-framework.cu', 'compressor-standalone.cu')
 shutil.copyfile('decompressor-framework.cu', 'decompressor-standalone.cu')
+# remove backups that an earlier hipify run left of the generated files so dehipify cannot restore them over the new ones
+for f in ['compressor-standalone.cu', 'decompressor-standalone.cu']:
+  if exists(f + ".prehip"):
+    os.remove(f + ".prehip")
 
 comp_list = []
 for f in component_names:

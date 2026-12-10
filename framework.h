@@ -49,9 +49,13 @@ static const int max_stages = 8;  // cannot be more than 8
 #include <cstdio>
 #include <string>
 #include <cstring>
+#ifndef _MSC_VER
 #include <strings.h>
+#endif
 #include <cassert>
+#ifndef _MSC_VER
 #include <unistd.h>
+#endif
 #include <limits>
 #include <algorithm>
 #include <vector>
@@ -60,7 +64,11 @@ static const int max_stages = 8;  // cannot be more than 8
 #include <ctime>
 #include <regex>
 #include <stdexcept>
+#ifndef _MSC_VER
 #include <sys/time.h>
+#else
+#include <chrono>
+#endif
 
 
 #if defined(_OPENMP)
@@ -782,6 +790,16 @@ static void CheckCuda(const int line)
 
 
 #ifdef USE_CPU
+#ifdef _MSC_VER
+struct CPUTimer
+{
+  std::chrono::steady_clock::time_point beg, end;
+  CPUTimer() {}
+  ~CPUTimer() {}
+  void start() {beg = std::chrono::steady_clock::now();}
+  double stop() {end = std::chrono::steady_clock::now(); return std::chrono::duration<double>(end - beg).count();}
+};
+#else
 struct CPUTimer
 {
   timeval beg, end;
@@ -790,6 +808,7 @@ struct CPUTimer
   void start() {gettimeofday(&beg, NULL);}
   double stop() {gettimeofday(&end, NULL); return end.tv_sec - beg.tv_sec + (end.tv_usec - beg.tv_usec) / 1000000.0;}
 };
+#endif
 #endif
 
 

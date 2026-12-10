@@ -57,6 +57,10 @@ args = parser.parse_args()
 # generate lc framework
 shutil.copyfile(args.main_file, args.output_dir + "/lc.cu")
 shutil.copyfile(args.base_file, args.output_dir + "/lc.h")
+# remove backups that an earlier hipify run left of the generated files so dehipify cannot restore them over the new ones
+for f in ["/lc.cu", "/lc.h", "/include/consts.h"]:
+  if exists(args.output_dir + f + ".prehip"):
+    os.remove(args.output_dir + f + ".prehip")
 for i in ["/components/include", "/preprocessors/include", "/verifiers/include"]:
     os.makedirs(args.output_dir + i, exist_ok=True)
 
